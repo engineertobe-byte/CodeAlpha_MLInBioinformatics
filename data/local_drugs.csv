@@ -1,0 +1,11 @@
+drug_id,smiles,indication
+D001,CC(=O)Oc1ccccc1C(=O)O,Pain/Inflammation
+D002,CC(C)Cc1ccc(cc1)C(C)C(=O)O,Pain/Inflammation
+D003,CN1C=NC2=C1C(=O)N(C(=O)N2C)C,Fatigue/Stimulant
+D004,CC(=O)NC1=CC=C(C=C1)O,Pain/Fever
+D005,C1=CC=C(C=C1)C2=NN=C(S2)N,Antibacterial
+D006,CC12CCC3C(CCC4CC(CCC34C1CCC2O)O)C5=CC(=O)CCC56C,Anti-inflammatory
+D007,C[C@H](C1=CC=C(C=C1)Cl)N2C=CN=C2,Antifungal
+D008,CC(C)NCC(O)C1=CC=C(O)C(O)=C1,Beta-blocker
+D009,COC1=CC=C(C=C1)CC(C)C(=O)O,Pain/Inflammation
+D010,CC(=O)OC1=CC=CC=C1C(=O)O,Pain/Inflammation
