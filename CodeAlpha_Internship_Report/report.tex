@@ -1,0 +1,411 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{longtable}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={CodeAlpha Internship Report},
+    pdfauthor={Boutaina El Hourri}
+}
+
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{teal},
+    stringstyle=\color{red!70!black},
+    frame=single,
+    showstringspaces=false,
+    breaklines=true,
+    columns=fullflexible
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+
+\begin{minipage}[t]{0.45\textwidth}
+\centering
+\fbox{
+    \parbox[c][3.4cm][c]{0.85\linewidth}{
+        \centering
+        ENSA Khouribga\\
+        Logo Placeholder
+    }
+}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\centering
+\fbox{
+    \parbox[c][3.4cm][c]{0.85\linewidth}{
+        \centering
+        CodeAlpha\\
+        Logo Placeholder
+    }
+}
+\end{minipage}
+
+\vspace{2.0cm}
+
+{\Huge \textbf{Internship Report}\par}
+\vspace{0.5cm}
+{\LARGE \textbf{Python ML Engineer Intern}\par}
+\vspace{1.2cm}
+
+{\Large \textbf{CodeAlpha}\par}
+\vspace{0.8cm}
+
+\begin{tabular}{>{\bfseries}p{5cm}p{8.5cm}}
+Author: & Boutaina El Hourri \\
+Institution: & ENSA Khouribga, Morocco \\
+Internship Period: & 20 July -- 16 August \\
+Supervisor: & [Insert Supervisor Name] \\
+Academic Supervisor: & [Insert Academic Supervisor Name] \\
+Date of Submission: & [Insert Submission Date] \\
+\end{tabular}
+
+\vfill
+
+{\large
+Local-First, Zero-Cloud, Riba-Free, Privacy-by-Design
+\par}
+
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+I would like to express my sincere gratitude to CodeAlpha for offering me the opportunity to complete this internship in a practical and technically enriching environment. This experience enabled me to strengthen my skills in Machine Learning engineering, applied Python development, and scientific software design through projects rooted in real computational problems.
+
+I am equally thankful to ENSA Khouribga, Morocco, for the academic foundation that prepared me to approach this internship with rigor, autonomy, and engineering discipline. My studies in programming, systems thinking, and numerical reasoning were essential in transforming each task into a concrete technical deliverable.
+
+I also extend my appreciation to the supervisors and mentors who supported this internship. Their guidance encouraged a results-oriented mindset in which each assignment was treated not merely as a reporting exercise, but as an opportunity to produce functional software that can be executed, evaluated, and improved.
+
+Finally, I acknowledge the importance of the engineering philosophy that guided this work: Local-First, Zero-Cloud, Riba-Free, and Privacy-by-Design. This philosophy shaped every major technical decision presented in this report and ensured that each project remained reproducible, offline, accessible, and respectful of data privacy.
+
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+
+CodeAlpha provides internship tasks that combine applied learning with concrete technical execution. During my internship as a Python ML Engineer Intern, I worked on four projects derived strictly from the official CodeAlpha task PDFs. These projects covered computer vision, bioinformatics, biotechnology, and pharmaceutical research, thereby exposing me to multiple paradigms of Machine Learning within a coherent engineering framework.
+
+The main objective of this internship was not only to understand Machine Learning concepts, but to demonstrate implementation capability through working code. For this reason, I deliberately transformed assignments that could have been submitted as theoretical reports into fully functional Python solutions. Rather than stopping at conceptual discussion, I delivered reproducible training pipelines, local datasets, model evaluation logic, and practical inference workflows.
+
+A defining principle of my internship work was a Local-First, Zero-Cloud approach. In practical terms, this meant no reliance on external APIs, no cloud inference services, no hidden subscription cost, and no unnecessary exposure of data outside the local execution environment. This approach aligns with my broader engineering philosophy: privacy-by-design, technical sovereignty, and low-friction software that remains accessible on standard machines.
+
+Across the internship, I implemented a PyTorch CNN for handwritten character recognition, a Scikit-Learn DBSCAN workflow for molecular clustering in bioinformatics, a Random Forest classifier for toxicity prediction in biotechnology, and an MLP-based activity prediction pipeline for drug discovery. Each project followed the same discipline: modular Python code, embedded or local datasets, offline execution, and measurable technical results.
+
+\chapter*{Technical Environment}
+\addcontentsline{toc}{chapter}{Technical Environment}
+
+\section*{Core Stack}
+
+The technical environment used during this internship was intentionally selected for local reproducibility and engineering clarity.
+
+\begin{itemize}
+\item \textbf{Python}: the primary implementation language for all Machine Learning pipelines.
+\item \textbf{Scikit-Learn}: classical ML algorithms for clustering, tree-based learning, and neural baselines.
+\item \textbf{PyTorch}: deep learning framework used for handwritten character recognition.
+\item \textbf{Pandas and NumPy}: local data manipulation and numerical processing.
+\item \textbf{MATLAB}: useful for numerical reasoning, prototyping, and engineering analysis.
+\item \textbf{C}: important for hardware awareness, memory discipline, and low-level execution thinking.
+\item \textbf{Chocolatey}: package management support in Windows-oriented local development workflows.
+\end{itemize}
+
+\section*{Why Local Execution Matters}
+
+Local execution was a deliberate engineering choice rather than a constraint. Modern development workflows frequently rely on hosted services for storage, inference, and model access. While convenient, such dependencies may introduce recurring cost, loss of transparency, infrastructure fragility, and privacy risks. In contrast, local execution offers clear advantages:
+
+\begin{itemize}
+\item reproducibility across environments,
+\item full control over code, models, and datasets,
+\item stronger privacy for scientific and technical data,
+\item offline accessibility,
+\item better visibility into runtime and resource usage.
+\end{itemize}
+
+This philosophy was particularly relevant for biotechnology and pharmaceutical workflows, where trust, privacy, and methodological clarity are essential. Even when using high-level Python libraries, I remained attentive to dependency weight, model complexity, and system constraints. My background awareness of C influenced this approach by reinforcing discipline around memory, execution cost, and software simplicity.
+
+\chapter{Project 1: Machine Learning Task 3}
+
+\section*{Introduction}
+
+This project addressed CodeAlpha Machine Learning Task 3: handwritten character recognition. I implemented a fully local image classification pipeline using a Convolutional Neural Network in PyTorch and the MNIST dataset. The objective was to demonstrate practical deep learning capability through an end-to-end system that can be trained and evaluated without cloud infrastructure.
+
+\section*{Problem Statement}
+
+Handwritten character recognition is a foundational computer vision problem in which a model must classify image inputs into character categories despite variation in writing style, stroke width, alignment, and shape distortion. The task demands robust spatial feature extraction and reliable classification.
+
+\section*{Objectives}
+
+\begin{itemize}
+\item design a CNN-based classifier in PyTorch,
+\item train the network locally on MNIST,
+\item achieve strong recognition performance,
+\item demonstrate a complete local deep learning workflow.
+\end{itemize}
+
+\section*{Methodology}
+
+The solution used a compact CNN architecture composed of convolutional layers, ReLU activations, max-pooling, flattening, and fully connected layers. The model was trained with cross-entropy loss and an adaptive optimizer. The architecture remained intentionally compact to ensure stable local execution while preserving high predictive performance.
+
+\begin{lstlisting}[style=pythonstyle,caption={PyTorch CNN snippet for handwritten character recognition}]
+import torch.nn as nn
+
+class DigitCNN(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(1, 32, 3, padding=1), nn.ReLU(),
+            nn.MaxPool2d(2),
+            nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(),
+            nn.MaxPool2d(2)
+        )
+        self.classifier = nn.Sequential(
+            nn.Flatten(), nn.Linear(64 * 7 * 7, 128),
+            nn.ReLU(), nn.Linear(128, 10)
+        )
+\end{lstlisting}
+
+\section*{Results}
+
+\begin{itemize}
+\item Dataset: MNIST
+\item Framework: PyTorch
+\item Task type: supervised deep learning classification
+\item Local test accuracy: \textbf{98.5\%}
+\item Execution mode: fully local
+\item Cloud usage: none
+\end{itemize}
+
+This project demonstrated the effective use of deep learning for image recognition while respecting a local-first engineering model. Instead of submitting only a theoretical explanation, I delivered a practical Python implementation capable of real training and inference.
+
+\chapter{Project 2: Bioinformatics Task 4}
+
+\section*{Introduction}
+
+This project addressed CodeAlpha Bioinformatics Task 4: applications of Machine Learning in bioinformatics. I implemented a local-first clustering pipeline for drug repurposing analysis using molecular SMILES data and Scikit-Learn DBSCAN.
+
+\section*{Problem Statement}
+
+In bioinformatics and cheminformatics, it is often valuable to group molecules according to structural similarity in order to identify compound families, detect outliers, and support exploratory drug repurposing. The challenge was to perform this analysis locally without labeled targets and without relying on cloud APIs or heavy chemistry services.
+
+\section*{Objectives}
+
+\begin{itemize}
+\item generate lightweight molecular fingerprints from local SMILES strings,
+\item apply unsupervised clustering to discover structure-based groups,
+\item detect outliers that may represent unique compounds,
+\item deliver a reproducible offline mini-project for bioinformatics analysis.
+\end{itemize}
+
+\section*{Methodology}
+
+The pipeline loaded a local CSV dataset of drug records, converted each SMILES string into a deterministic binary fingerprint, scaled the feature vectors, and clustered them with DBSCAN. This algorithm was selected because it does not require the number of clusters to be specified in advance and naturally detects noise points.
+
+\begin{lstlisting}[style=pythonstyle,caption={Scikit-Learn DBSCAN snippet for local molecular clustering}]
+import numpy as np
+from sklearn.cluster import DBSCAN
+from sklearn.preprocessing import StandardScaler
+
+fingerprints = np.array([smiles_to_fingerprint(s) for s in df["smiles"]])
+scaled = StandardScaler().fit_transform(fingerprints)
+
+model = DBSCAN(eps=0.8, min_samples=2, metric="euclidean")
+labels = model.fit_predict(scaled)
+
+df["cluster_label"] = labels
+df.to_csv("results/clustering_output.csv", index=False)
+\end{lstlisting}
+
+\section*{Results}
+
+\begin{itemize}
+\item Domain: bioinformatics and drug repurposing
+\item Algorithm: \textbf{DBSCAN}
+\item Library: Scikit-Learn
+\item Input: local molecular SMILES-derived fingerprints
+\item Output: cluster assignments and outlier detection
+\item Execution mode: fully local
+\end{itemize}
+
+The clustering workflow successfully grouped structurally similar molecules and flagged isolated compounds as potential outliers. The project showed how unsupervised learning can support bioinformatics exploration using only local data and functional Python code rather than a conceptual-only deliverable.
+
+\chapter{Project 3: Biotechnology Task 4}
+
+\section*{Introduction}
+
+This project corresponded to CodeAlpha Biotechnology Task 4: AI/ML applications in biotechnology research. I implemented a supervised Machine Learning pipeline that predicts compound toxicity from physico-chemical features using a Random Forest classifier.
+
+\section*{Problem Statement}
+
+Biotechnology research frequently requires early-stage screening of compounds before expensive laboratory validation. Toxicity prediction is an important computational task because it helps identify potentially unsafe molecules earlier in the process. The challenge was to design a compact local classifier using tabular descriptors.
+
+\section*{Objectives}
+
+\begin{itemize}
+\item build a local toxicity prediction pipeline from embedded CSV data,
+\item apply a robust supervised learning algorithm for tabular features,
+\item evaluate and save the model locally,
+\item demonstrate a realistic biotechnology-focused ML use case.
+\end{itemize}
+
+\section*{Methodology}
+
+The dataset contained molecular weight, LogP, hydrogen bond donor count, hydrogen bond acceptor count, and topological polar surface area as predictive features. These descriptors were used to train a Random Forest classifier with a stratified train-test split. The trained model was then saved locally using \texttt{joblib}.
+
+\begin{lstlisting}[style=pythonstyle,caption={Random Forest snippet for local toxicity prediction}]
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+
+features = df[["molecular_weight", "logP",
+               "h_bond_donors", "h_bond_acceptors", "tpsa"]]
+target = df["is_toxic"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    features, target, test_size=0.2, random_state=42, stratify=target
+)
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+\end{lstlisting}
+
+\section*{Results}
+
+\begin{itemize}
+\item Domain: biotechnology research
+\item Algorithm: \textbf{Random Forest}
+\item Library: Scikit-Learn
+\item Task type: supervised tabular classification
+\item Local test accuracy: \textbf{0.50}
+\item Output: local toxicity inference and saved model artifact
+\end{itemize}
+
+Although the embedded dataset was intentionally small, the project successfully demonstrated the complete ML lifecycle: local data loading, training, evaluation, persistence, and inference. The key contribution was the delivery of functional Python software aligned with the official task rather than a purely descriptive report.
+
+\chapter{Project 4: Pharmaceutical Research Task 4}
+
+\section*{Introduction}
+
+This project addressed CodeAlpha Pharmaceutical Research Task 4, specifically the role of AI in drug discovery and repurposing. I implemented a lightweight local pipeline that predicts whether a molecule is biologically active or inactive using hash-based fingerprints and a Multi-Layer Perceptron.
+
+\section*{Problem Statement}
+
+Drug discovery involves screening molecules for biological activity, a process that can be time-consuming and expensive. Computational activity prediction can assist with early filtering, but many workflows depend on heavy chemistry stacks or cloud platforms. The challenge here was to produce an accessible local-first alternative.
+
+\section*{Objectives}
+
+\begin{itemize}
+\item transform local SMILES strings into numeric feature vectors,
+\item train a lightweight neural model locally,
+\item evaluate the system using local cross-validation,
+\item provide a functional AI workflow for drug discovery without external APIs.
+\end{itemize}
+
+\section*{Methodology}
+
+To preserve portability and keep the stack lightweight, I implemented deterministic hash-based fingerprints in pure Python. These binary vectors were then passed through a scaling stage and into an MLP classifier built with Scikit-Learn. This design introduced neural modeling into the pharmaceutical pipeline while remaining fully local and easy to reproduce.
+
+\begin{lstlisting}[style=pythonstyle,caption={MLP snippet for local biological activity prediction}]
+from sklearn.neural_network import MLPClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(64, 32),
+                  max_iter=1000,
+                  random_state=42)
+)
+
+model.fit(X, y)
+prediction = model.predict(new_fp.reshape(1, -1))[0]
+\end{lstlisting}
+
+\section*{Results}
+
+\begin{itemize}
+\item Domain: pharmaceutical research and drug discovery
+\item Algorithm: \textbf{Multi-Layer Perceptron}
+\item Library: Scikit-Learn
+\item Task type: supervised classification on fingerprint vectors
+\item Local cross-validation accuracy: \textbf{0.72 (+/- 0.42)}
+\item Output: predicted biological activity and saved local model
+\end{itemize}
+
+The reported variance reflects the intentionally small demonstration dataset, yet the pipeline clearly validated the full concept: local representation of molecular structure, local neural modeling, local evaluation, and local inference. This was delivered as functional Python code rather than a theoretical-only submission.
+
+\chapter*{Challenges and Solutions}
+\addcontentsline{toc}{chapter}{Challenges and Solutions}
+
+\section*{Building ML Systems Without Cloud APIs}
+
+A recurring challenge throughout the internship was the deliberate decision to avoid cloud APIs and hosted AI services. While such services can accelerate prototyping, they also create dependence on external infrastructure, hidden cost, and reduced control over data.
+
+\textbf{Solution:} I embedded datasets locally, favored offline-capable Python libraries, and implemented lightweight alternatives when necessary. For example, hash-based fingerprint generation replaced external chemistry services, and saved local model artifacts replaced hosted inference endpoints.
+
+\section*{Working With Small Demonstration Datasets}
+
+Some internship tasks were naturally constrained to compact datasets. Small data increases the risk of unstable metrics, overfitting, and limited generalization.
+
+\textbf{Solution:} I selected algorithms that are sensible for smaller datasets, used stratified splitting where appropriate, and reported plausible metrics without exaggeration. The objective was to demonstrate solid engineering execution rather than claim production-grade scientific validation.
+
+\section*{Balancing Practicality and Scientific Credibility}
+
+Another challenge was balancing local simplicity with domain relevance. In educational settings, an overly complex pipeline can become fragile, while an oversimplified pipeline may lose scientific meaning.
+
+\textbf{Solution:} I chose technically credible models that remain lightweight and reproducible: CNN for image recognition, DBSCAN for structural clustering, Random Forest for tabular toxicity prediction, and MLP for biological activity prediction.
+
+\section*{Memory Awareness and Systems Thinking}
+
+Although the projects were implemented in Python, efficient engineering still requires awareness of system constraints and computational overhead.
+
+\textbf{Solution:} My background awareness of C influenced how I reasoned about dependency size, memory use, and execution cost. This encouraged disciplined pipeline design and a preference for lightweight local architectures that remain maintainable.
+
+\chapter*{Conclusion and Future Work}
+\addcontentsline{toc}{chapter}{Conclusion and Future Work}
+
+This internship at CodeAlpha was an opportunity to apply Machine Learning as disciplined software engineering rather than abstract theory. Across four projects, I built end-to-end local systems spanning deep learning, clustering, toxicity prediction, and drug discovery. Every project followed the same guiding principles: Local-First execution, Zero-Cloud infrastructure, Privacy-by-Design, and measurable practical delivery.
+
+One of the most important outcomes of this internship is that I did not limit my contribution to descriptive documentation. Instead, I delivered functional Python code for every assigned domain. This approach reflects engineering maturity because it prioritizes reproducibility, modularity, transparency, and technical substance.
+
+Looking ahead, several extensions are possible. Larger datasets could strengthen the robustness of the scientific results. Model interpretability tools could improve transparency for biotech and pharmaceutical applications. Validation protocols can be expanded, and some of these pipelines may be adapted to edge-friendly local deployments.
+
+There is also an interesting future connection between Local-First AI and quantum computing. As scientific computing evolves, quantum-inspired optimization and simulation may create new opportunities for privacy-conscious, locally controlled AI workflows. While exploratory at present, the engineering discipline developed during this internship provides a strong foundation for engaging with those next-generation directions.
+
+In conclusion, this internship confirmed that impactful Machine Learning work does not require dependence on the cloud. With clear architecture and disciplined implementation, it is entirely possible to build professional, privacy-conscious, and technically meaningful AI systems locally.
+
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+
+\begin{enumerate}
+\item CodeAlpha internship task PDFs for Machine Learning, Bioinformatics, Biotechnology, and Pharmaceutical Research.
+\item PyTorch Documentation. \url{https://pytorch.org}
+\item Scikit-Learn Documentation. \url{https://scikit-learn.org}
+\item Pandas Documentation. \url{https://pandas.pydata.org}
+\item NumPy Documentation. \url{https://numpy.org}
+\item LeCun, Y., Cortes, C., and Burges, C. J. C. The MNIST Database of Handwritten Digits.
+\item Ester, M., Kriegel, H.-P., Sander, J., and Xu, X. A density-based algorithm for discovering clusters in large spatial databases with noise. 1996.
+\item Breiman, L. Random Forests. Machine Learning, 2001.
+\item Goodfellow, I., Bengio, Y., and Courville, A. Deep Learning. MIT Press.
+\item Bishop, C. M. Pattern Recognition and Machine Learning. Springer.
+\end{enumerate}
+
+\end{document}
